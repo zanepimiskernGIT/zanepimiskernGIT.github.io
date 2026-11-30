@@ -95,6 +95,9 @@ a { color: var(--blue); }
 .card-link::after { content: " →"; }
 .card-link:hover { text-decoration: underline; }
 .card-note { color: var(--muted); font-style: italic; font-weight: 600; }
+.card-links { margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.card-links .card-link { margin-top: 0; padding-top: 0; }
+.card-link-quiet { color: var(--muted); font-weight: 600; }
 
 .card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }

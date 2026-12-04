@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case study: UX copy for membership settings | Zane Pimiskern</title>
+  <meta name="description" content="How Zane Pimiskern wrote and structured interface copy for a branding page and a complex membership settings screen.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cs-hero { padding: 72px 0 40px; }
+    .back { font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+    .back::before { content: "← "; }
+    .cs-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); max-width: 22ch; margin: 18px 0 18px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .facts div { font-size: 0.92rem; color: var(--muted); }
+    .facts strong { display: block; color: var(--ink); font-size: 1rem; }
+    .disclaimer { margin-top: 22px; background: var(--amber-soft); color: var(--amber-ink); border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; }
+    .cs-body { max-width: 860px; }
+    .cs-body h2 { margin-top: 64px; }
+    .cs-body h3 { margin-top: 32px; }
+    .cs-body p, .cs-body li { color: #333c4d; }
+    .cs-body ul { padding-left: 22px; margin: 12px 0 16px; }
+    .cs-body li { margin-bottom: 8px; }
+    .part { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); background: var(--amber-soft); padding: 3px 10px; border-radius: 20px; margin-top: 72px; }
+    .part + h2 { margin-top: 12px; }
+
+    /* UI mockups */
+    .mock-wrap { background: var(--tint); border-radius: 14px; padding: 22px; margin: 22px 0 8px; }
+    .mock { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 22px 24px; font-family: "Open Sans", sans-serif; color: #1d2433; font-size: 13px; line-height: 1.5; }
+    .mock h4 { font-family: "Open Sans", sans-serif; font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+    .mock .intro { color: #3c4557; margin-bottom: 18px; }
+    .mock .lbl { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .mock .help { color: #5a6478; font-size: 12.5px; margin-bottom: 8px; }
+    .mock .row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .drop { border: 1.5px dashed #c6cfda; border-radius: 10px; padding: 18px 12px; text-align: center; color: #5a6478; }
+    .drop .faint { color: #a3acb9; font-size: 11px; margin-top: 4px; }
+    .drop a { color: #1f6fbf; text-decoration: underline; }
+    .btn-mock { display: inline-block; border: 1px solid #1f6fbf; color: #1f6fbf; border-radius: 6px; padding: 3px 14px; font-weight: 600; font-size: 12px; margin-top: 6px; }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .sw .top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .sw .top span { color: #a3acb9; }
+    .sw .bar { height: 30px; border: 1px solid #dde3ea; border-radius: 6px; background: #f4f6f8; }
+    .sw .bar.filled { border: 0; }
+    .sw .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px; }
+    .sw .chips i { height: 12px; border-radius: 3px; background: #eef1f4; display: block; }
+    .issue { position: relative; outline: 2px solid #ef9f27; outline-offset: 3px; border-radius: 4px; }
+    .issue::after { content: attr(data-n); position: absolute; top: -12px; right: -12px; width: 22px; height: 22px; border-radius: 50%; background: #ef9f27; color: #412402; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+    .mock-cap { font-size: 0.85rem; color: var(--muted); text-align: center; margin-bottom: 18px; }
+
+    .issues { list-style: none; padding: 0 !important; counter-reset: n; }
+    .issues li { counter-increment: n; position: relative; padding-left: 36px; }
+    .issues li::before { content: counter(n); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: #ef9f27; color: #412402; font-size: 12.5px; font-weight: 700; display: grid; place-items: center; }
+
+    /* copy spec */
+    .spec { background: #1d2433; color: #e6ebf2; border-radius: 12px; padding: 20px 22px; margin: 18px 0; font-size: 14px; line-height: 1.6; }
+    .spec .r { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .spec .r:last-child { border: 0; }
+    .spec .t { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; color: #fac775; padding-top: 2px; }
+    .spec .alt { color: #8fa1b8; font-style: italic; }
+    .spec .grp { color: #8cc2f5; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 14px 0 4px; }
+
+    /* IA tree */
+    .tree { border-left: 3px solid var(--blue); padding-left: 18px; margin: 18px 0; }
+    .tree div { padding: 3px 0; }
+    .tree .s { font-weight: 700; color: var(--ink); }
+    .tree .ss { padding-left: 22px; color: #333c4d; }
+    .tree .sss { padding-left: 44px; color: var(--muted); font-size: 0.95rem; }
+    .tree .tag { font-size: 0.72rem; font-weight: 700; color: var(--amber-ink); background: var(--amber-soft); padding: 1px 7px; border-radius: 10px; margin-left: 6px; }
+
+    /* settings mock */
+    .radio, .check { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; }
+    .radio i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #9aa6b5; margin-top: 3px; flex: none; }
+    .radio i.on { border: 4px solid #1f6fbf; }
+    .check i { width: 13px; height: 13px; border-radius: 3px; border: 1.5px solid #9aa6b5; margin-top: 3px; flex: none; }
+    .check i.on { background: #1f6fbf; border-color: #1f6fbf; }
+    .info { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #1f6fbf; color: #1f6fbf; font-size: 10px; font-weight: 700; margin-left: 4px; vertical-align: 1px; }
+    .tooltip { background: #1d2433; color: #e6ebf2; border-radius: 8px; padding: 10px 12px; font-size: 12px; margin: 8px 0 4px; }
+    .tooltip b { color: #fff; }
+    .bluebox { background: #eaf2fb; border-left: 3px solid #1f6fbf; border-radius: 0 6px 6px 0; padding: 8px 12px; font-size: 12.5px; color: #0c447c; margin-top: 10px; }
+    .greyed { color: #b3bcc8; }
+    .greyed i { border-color: #d0d6de !important; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    table.cond { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.93rem; }
+    table.cond th { text-align: left; background: var(--navy); color: #fff; padding: 9px 12px; font-size: 0.85rem; }
+    table.cond td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.cond td:first-child { font-weight: 600; width: 30%; }
+    table.cond .msg { background: #eaf2fb; color: #0c447c; padding: 2px 6px; border-radius: 4px; }
+
+    /* layout versions */
+    .versions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0; }
+    .ver { text-align: center; }
+    .ver .pg { background: #fff; border: 1px solid #dde3ea; border-radius: 6px; height: 170px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .ver .pg b { display: block; height: 5px; width: 50%; background: #1d2433; border-radius: 2px; margin: 4px 0 2px; }
+    .ver .pg .ln { height: 4px; background: #d7dde5; border-radius: 2px; }
+    .ver .pg .fld { height: 10px; border: 1px solid #c6cfda; border-radius: 2px; }
+    .ver .pg .box { border: 1px solid #c6cfda; border-radius: 3px; padding: 3px; display: flex; flex-direction: column; gap: 3px; }
+    .ver .pg .h { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .ver .pg .dot { width: 6px; height: 6px; border-radius: 50%; border: 1px solid #1f6fbf; display: inline-block; }
+    .ver .nm { font-weight: 700; font-size: 0.88rem; margin-top: 8px; }
+    .ver .ds { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+    .ver.pick .pg { outline: 2px solid #ef9f27; outline-offset: 2px; }
+
+    .recs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .rec { border: 1px solid var(--line); border-top: 3px solid #ef9f27; border-radius: 0 0 10px 10px; padding: 16px 18px; }
+    .rec h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .rec p { font-size: 0.95rem; margin: 0 0 8px; }
+    .rec .quote { background: var(--tint); border-radius: 6px; padding: 8px 10px; font-size: 0.9rem; }
+
+    .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+    .tk { border-top: 3px solid var(--blue); padding-top: 12px; }
+    .tk h3 { font-size: 1.02rem; margin: 0 0 4px; }
+    .tk p { font-size: 0.95rem; margin: 0; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 48px 0 80px; }
+
+    @media (max-width: 760px) {
+      .mock .row, .swatches, .two, .recs, .takeaways { grid-template-columns: 1fr; }
+      .versions { grid-template-columns: repeat(2, 1fr); }
+      .spec .r { grid-template-columns: 1fr; gap: 2px; }
+      .mock-wrap { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo"><span class="logo-mark">ZP</span>Zane Pimiskern</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <a class="back" href="index.html#work">All work</a>
+        <p class="eyebrow" style="margin-top:28px">Case study · UX writing and content design</p>
+        <h1>Writing interface copy for membership settings</h1>
+        <p class="lede">Two screens from a content design workshop: a branding page that needed to grow beyond a single logo, and a dense membership settings page that needed structure, clear labels, and helper text that changes with the administrator’s choices.</p>
+        <div class="facts">
+          <div><strong>Membership management software</strong>Product</div>
+          <div><strong>Administrators</strong>Audience</div>
+          <div><strong>UX writer</strong>My role</div>
+          <div><strong>Copy specs, wireframes, layout options</strong>Deliverables</div>
+        </div>
+        <p class="disclaimer">Product names have been changed and all screens redrawn. The copy is my own work from the workshop.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container cs-body">
+
+        <!-- ================= PART 1 ================= -->
+        <span class="part">Part 1</span>
+        <h2>From “Account logo” to “Branding”</h2>
+        <p>The account logo page was about to gain more features: a favicon and an automatically generated brand palette. The existing copy was written for a single logo upload, so it no longer described the page.</p>
+
+        <h3>The original screen</h3>
+        <div class="mock-wrap">
+          <div class="mock">
+            <h4 class="issue" data-n="1" style="display:inline-block">Account logo</h4>
+            <p class="intro issue" data-n="2">A logo is a fundamental tool for branding that helps communicate your brand’s identity, build trust, and increase visibility. We strongly recommend uploading a logo to your account, which will then be automatically uploaded to your website, email templates, and membership cards.</p>
+            <div class="row">
+              <div><div class="lbl">Upload organization logo</div>
+                <div class="drop">⇪ Drop your logo or <a>browse</a><div class="faint issue" data-n="3" style="display:inline-block">File formats accepted PNG, JPG, JPEG, GIF · Max. file size 25 MB</div></div></div>
+              <div><div class="lbl issue" data-n="4" style="display:inline-block">Favicon</div>
+                <div class="drop">⇪ Drop or <a>browse</a><div class="faint">ICO, PNG, GIF, SVG</div></div></div>
+            </div>
+            <div class="lbl">Brand colors</div>
+            <div class="help issue" data-n="5" style="display:inline-block">These are brand colors automatically generated from your logo. They can be used throughout your website as a dedicated brand palette.</div>
+            <div class="swatches" style="margin-top:10px">
+              <div class="sw"><div class="top">Primary<span>No color</span></div><div class="bar"></div><div class="chips"><i></i><i></i><i></i><i></i></div></div>
+              <div class="sw"><div class="top">Secondary<span>No color</span></div><div class="bar"></div><div class="chips"><i></i><i></i><i></i><i></i></div></div>
+              <div class="sw"><div class="top">Accent<span>No color</span></div><div class="bar"></div><div class="chips"><i></i><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-cap">Redrawn from the original screen. Numbers mark the issues below.</p>
+
+        <h3>What wasn’t working</h3>
+        <ol class="issues">
+          <li><strong>The title was too narrow.</strong> “Account logo” didn’t cover the favicon or brand colors, and wouldn’t cover features added later.</li>
+          <li><strong>The intro was selling, not helping.</strong> 2 long sentences explained why logos matter, in passive voice, before saying what the page does. Details about where the logo appears belonged with the logo itself.</li>
+          <li><strong>Key requirements were hard to see.</strong> File formats and size limits sat in faint, small text inside the drop zone.</li>
+          <li><strong>The favicon had no explanation.</strong> Administrators who didn’t know the term had nothing to tell them what it does or where it appears.</li>
+          <li><strong>The brand colors text was passive and vague.</strong> It didn’t say that administrators can adjust the colors, or where they’re used.</li>
+        </ol>
+
+        <h3>The rewrite</h3>
+        <p>I generalized the title and intro, moved each setting’s details underneath it so related information is grouped together, rewrote everything in active voice, and suggested small layout changes, such as placing the format requirements below each upload area.</p>
+        <div class="mock-wrap">
+          <div class="mock">
+            <h4>Branding</h4>
+            <p class="intro">Set your organization’s visual identity for your website and communications.</p>
+            <div class="row">
+              <div><div class="lbl">Logo</div>
+                <div class="help">Upload your logo to brand your website, emails, and membership card. Your brand colors will appear below.</div>
+                <div class="drop">⇪ Drag and drop your logo<br><span class="btn-mock">Browse</span></div>
+                <div class="help" style="margin-top:6px">Supported formats: PNG, JPG, or GIF<br>Size limit: 25 MB</div></div>
+              <div><div class="lbl">Favicon</div>
+                <div class="help">Upload an icon that displays in browser tabs.</div>
+                <div class="drop">⇪ Drag and drop your favicon<br><span class="btn-mock">Browse</span></div>
+                <div class="help" style="margin-top:6px">Supported formats: ICO, PNG, GIF, or SVG<br>Size limit: 5 MB</div></div>
+            </div>
+            <div class="lbl">Brand colors</div>
+            <div class="help">We’ve generated these colors from your logo. Adjust them here to set your brand palette and apply it across your website.</div>
+            <div class="swatches" style="margin-top:10px">
+              <div class="sw"><div class="top">Primary</div><div class="bar filled" style="background:#1f4e79"></div><div class="chips"><i style="background:#2e6ba3"></i><i style="background:#5c8fc0"></i><i style="background:#9ab9da"></i><i style="background:#d3e2f1"></i></div></div>
+              <div class="sw"><div class="top">Secondary</div><div class="bar filled" style="background:#2d7d46"></div><div class="chips"><i style="background:#3f9a5b"></i><i style="background:#6fb886"></i><i style="background:#a6d4b4"></i><i style="background:#dbefe1"></i></div></div>
+              <div class="sw"><div class="top">Accent</div><div class="bar filled" style="background:#ef9f27"></div><div class="chips"><i style="background:#f3b553"></i><i style="background:#f7cb82"></i><i style="background:#fadeb0"></i><i style="background:#fdf1dc"></i></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-cap">The redesigned Branding page, with sample colors generated from a logo.</p>
+
+        <h3>The copy spec</h3>
+        <p>I delivered copy as a spec the design and development teams could build from directly, with each string tagged by its UI element and alternatives noted where the team needed to decide.</p>
+        <div class="spec">
+          <div class="r"><span class="t">[Title]</span><span>Branding <span class="alt">or “Organization branding”</span></span></div>
+          <div class="r"><span class="t">[Intro text]</span><span>Set your organization’s visual identity for your website and communications.</span></div>
+          <div class="grp">Logo</div>
+          <div class="r"><span class="t">[Label]</span><span>Logo <span class="alt">or “Organization logo”</span></span></div>
+          <div class="r"><span class="t">[Helper text]</span><span>Upload your logo to brand your website, emails, and membership card. Your brand colors will appear below.</span></div>
+          <div class="r"><span class="t">[Drop zone]</span><span>Drag and drop your logo</span></div>
+          <div class="r"><span class="t">[Button]</span><span>Browse</span></div>
+          <div class="r"><span class="t">[Requirements]</span><span>Supported formats: PNG, JPG, or GIF · Size limit: 25 MB</span></div>
+          <div class="grp">Favicon</div>
+          <div class="r"><span class="t">[Helper text]</span><span>Upload an icon that displays in browser tabs.</span></div>
+          <div class="r"><span class="t">[Requirements]</span><span>Supported formats: ICO, PNG, GIF, or SVG · Size limit: 5 MB</span></div>
+          <div class="grp">Brand colors</div>
+          <div class="r"><span class="t">[Helper text]</span><span>We’ve generated these colors from your logo. Adjust them here to set your brand palette and apply it across your website.</span></div>
+        </div>
+
+        <!-- ================= PART 2 ================= -->
+        <span class="part">Part 2</span>
+        <h2>Bringing order to membership level settings</h2>
+        <p>The <strong>General</strong> tab for a membership level holds almost everything an administrator configures: the level’s name and description, pricing, payment options, late applications, renewal rules, reminder emails, and tax settings. My job was to give the page a structure administrators could follow, write every label and helper text, and explain settings that change depending on other settings.</p>
+
+        <h3>Structure first</h3>
+        <p>Before writing any helper text, I outlined the page as a hierarchy of sections, sub-sections, and labels. Grouping settings by the administrator’s task made the page scannable and showed where repeatable blocks, such as plans and reminders, belonged.</p>
+        <div class="tree">
+          <div class="s">Level profile</div>
+          <div class="ss">Name · Public summary</div>
+          <div class="s">Membership plan <span class="tag">repeatable</span></div>
+          <div class="ss">Plan 1</div>
+          <div class="sss">Subscription: price, bundle limit, renewal frequency</div>
+          <div class="sss">Payment options: automatic renewals, payment methods</div>
+          <div class="sss">Late applications: proration, renewal extensions</div>
+          <div class="sss">Renewal policy: self-service renewals, renewal window</div>
+          <div class="s">Renewal reminders <span class="tag">repeatable</span></div>
+          <div class="ss">Reminder 1: renewal types, timing, recipients, automatic actions</div>
+          <div class="s">Global settings</div>
+          <div class="ss">Tax override</div>
+        </div>
+
+        <h3>Helper text that sounds like a person</h3>
+        <p>Each section opens with one short sentence that explains why it matters, written as a direct instruction or a question the administrator might be asking:</p>
+        <div class="spec">
+          <div class="r"><span class="t">Level profile</span><span>Give this level an identity so new applicants know exactly what they’re signing up for.</span></div>
+          <div class="r"><span class="t">Subscription</span><span>Set up pricing and how often members renew.</span></div>
+          <div class="r"><span class="t">Payment options</span><span>Choose your accepted payment methods and decide if members should be automatically charged when it’s time to renew.</span></div>
+          <div class="r"><span class="t">Late applications</span><span>Members joining late in the renewal period? Prorate their application fee or give them an extension on their next renewal.</span></div>
+          <div class="r"><span class="t">Renewal policy</span><span>Control how and when members renew.</span></div>
+          <div class="r"><span class="t">Global settings</span><span>These settings apply to all membership plans included in this level.</span></div>
+        </div>
+        <p>Where a setting needed a number, I wrote the label as a sentence the administrator completes, so the setting reads the way it behaves: “This level costs: $<em>[x]</em>”, “Maximum members in each bundle: <em>[x]</em>”, and “Send <em>[x]</em> day(s) before the renewal date.”</p>
+
+        <h3>Copy that responds to choices</h3>
+        <p>Automatic renewals only work with card and bank transfer payments, so the options available depend on which payment methods are turned on. I moved long explanations into info icons to keep the page light, and wrote helper messages for each state so administrators always know why an option isn’t available.</p>
+        <div class="mock-wrap">
+          <div class="mock">
+            <div class="lbl" style="font-size:15px">Payment options</div>
+            <div class="help">Choose your accepted payment methods and decide if members should be automatically charged when it’s time to renew.</div>
+            <div class="two" style="margin-top:12px">
+              <div>
+                <div class="lbl">Automatic renewals <span class="info">i</span></div>
+                <div class="radio"><i></i>Optional</div>
+                <div class="radio greyed"><i></i>Required</div>
+                <div class="radio"><i class="on"></i>Off</div>
+                <div class="tooltip"><b>Optional:</b> Members choose between automatic or one-time payments at checkout.<br><b>Required:</b> Members must enroll in automatic renewal payments to join or renew.<br><b>Off:</b> Members make one-time payments and must manually enter their details for every renewal.</div>
+              </div>
+              <div>
+                <div class="lbl">Payment methods</div>
+                <div class="check"><i></i>Credit or debit card</div>
+                <div class="check"><i></i>Bank transfer (ACH)</div>
+                <div class="check"><i class="on"></i>Offline <span class="info">i</span></div>
+                <div class="bluebox">Automatic renewals are not available for Offline payments.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-cap">When only Offline payments are on, Required is greyed out, the setting switches to Off, and a helper message explains why.</p>
+        <table class="cond">
+          <thead><tr><th>When</th><th>Message</th><th>What the screen does</th></tr></thead>
+          <tbody>
+            <tr><td>Card or bank transfer is on</td><td><span class="msg">Automatic renewals are available for card and bank transfer (ACH) payments. Manage this setting under Automatic renewals.</span></td><td>All automatic renewal options are available.</td></tr>
+            <tr><td>Only Offline is on</td><td><span class="msg">Automatic renewals are not available for Offline payments.</span></td><td>Required is greyed out, and the setting changes to Off.</td></tr>
+            <tr><td>No payment method is on</td><td><span class="msg">At least one payment method must be enabled.</span></td><td>Required is greyed out and changes to Off. Saving shows an error and is blocked until a method is selected.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Exploring layouts</h3>
+        <p>Copy and layout affect each other, so I mocked up 5 versions of the page to test how helper text, grouping, and white space work together.</p>
+        <div class="versions">
+          <div class="ver"><div class="pg"><b></b><div class="h"><div class="fld"></div><div class="fld"></div></div><div class="h"><div class="ln"></div><div class="ln"></div></div><b></b><div class="h"><div class="fld"></div><div class="fld"></div></div><div class="h"><div class="ln"></div><div class="ln"></div></div><div class="h"><div class="fld"></div><div class="fld"></div></div><b></b><div class="h"><div class="ln"></div><div class="ln"></div></div></div><div class="nm">Version 1</div><div class="ds">Settings side by side to use all available space</div></div>
+          <div class="ver"><div class="pg"><b></b><div class="fld"></div><div class="ln"></div><div class="fld"></div><div class="ln"></div><b></b><div class="fld"></div><div class="ln"></div><div class="fld"></div><div class="ln"></div><b></b><div class="fld"></div><div class="ln"></div></div><div class="nm">Version 2</div><div class="ds">Everything stacked, with wider helper text</div></div>
+          <div class="ver"><div class="pg"><b></b><div class="ln" style="width:80%"></div><div class="fld"></div><div class="ln" style="width:80%"></div><div class="fld"></div><b></b><div class="box"><div class="ln"></div><div class="fld"></div></div><div class="box"><div class="ln"></div><div class="fld"></div></div></div><div class="nm">Version 3</div><div class="ds">Helper text outside fields, examples inside</div></div>
+          <div class="ver"><div class="pg"><b></b><div class="box"><div class="ln" style="width:80%"></div><div class="fld"></div><div class="fld"></div></div><b></b><div class="box"><div class="h"><div class="fld"></div><div class="fld"></div></div><div class="ln"></div></div><div class="box"><div class="h"><div class="fld"></div><div class="fld"></div></div></div></div><div class="nm">Version 4</div><div class="ds">Boxed profile fields, side-by-side settings</div></div>
+          <div class="ver"><div class="pg"><b></b><div class="box"><div class="fld"></div><div class="fld"></div></div><b></b><div class="box"><div class="h"><div class="fld"></div><div><span class="dot"></span></div></div></div><div class="box"><div class="h"><div class="fld"></div><div><span class="dot"></span></div></div></div><b></b><div class="box"><div class="fld"></div></div></div><div class="nm">Version 5</div><div class="ds">Minimal: long explanations moved into info icons</div></div>
+        </div>
+        <p>The versions moved from filling every bit of white space toward a calmer, more consistent page. Version 5 went furthest, removing helper text that didn’t help someone make a decision and moving longer clarifications into info icons, so the page looks simple at first glance while the detail stays one click away.</p>
+
+        <h3>Recommendations beyond the copy</h3>
+        <div class="recs">
+          <div class="rec"><h3>Show the level type with an icon</h3><p>The level list already uses an icon for individual and bundle levels. Reusing it in the settings page header tells administrators which type they’re editing, without adding words to every section title.</p></div>
+          <div class="rec"><h3>Simplify the tax override</h3><p>The original design offered On and Off radio buttons, even though only the opposite of the global setting is useful. I suggested a single checkbox with text that updates:</p><div class="quote">Taxes are currently <em>{on/off}</em>. Checking this will <em>{turn on/turn off}</em> your organization’s tax rules for this level.</div></div>
+        </div>
+
+        <h2>What this work shows</h2>
+        <div class="takeaways">
+          <div class="tk"><h3>Structure before sentences</h3><p>Outlining the page first made the copy shorter, because each piece of text had one clear job.</p></div>
+          <div class="tk"><h3>Chunk related information</h3><p>Requirements and explanations sit next to the setting they describe, not in a general intro.</p></div>
+          <div class="tk"><h3>Progressive disclosure</h3><p>Short helper text on the page, detail in info icons, so beginners get help and experts aren’t slowed down.</p></div>
+          <div class="tk"><h3>Write for every state</h3><p>Conditional messages explain why an option is unavailable, instead of leaving administrators guessing.</p></div>
+        </div>
+
+        <div class="cta-row">
+          <a href="case-study-help-article.html" class="button button-primary">Next case study: Rewriting a help article</a>
+          <a href="index.html#work" class="button button-secondary">See all work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <div class="container">
+        <h2>Need clear words in your product?</h2>
+        <p>I write interface copy, helper text, error messages, and in-app guides that help people finish what they started.</p>
+        <a href="mailto:zanepimiskern@gmail.com" class="button button-light">zanepimiskern@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© 2026 Zane Pimiskern · Toronto, Ontario</p></div>
+  </footer>
+</body>
+</html>

@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zane Pimiskern | Technical Writer</title>
-  <meta name="description" content="Zane Pimiskern is a Toronto-based technical writer creating help centres, user guides, API docs, in-app copy, and video tutorials for SaaS teams.">
+  <meta name="description" content="Zane Pimiskern is a Toronto-based technical writer creating help centres, user guides, API docs, UX copy, and video tutorials for SaaS teams.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +16,7 @@
   <!-- ===== NAVIGATION ===== -->
   <header class="site-header">
     <div class="container nav">
-      <a href="#top" class="logo">Zane Pimiskern</a>
+      <a href="#top" class="logo"><span class="logo-mark">ZP</span>Zane Pimiskern</a>
       <nav aria-label="Main">
         <ul>
           <li><a href="#work">Work</a></li>
@@ -31,13 +32,32 @@
 
     <!-- ===== HERO ===== -->
     <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Freelance technical writer · Toronto</p>
-        <h1>The documentation your users need, right when they need it.</h1>
-        <p class="lede">I help SaaS teams turn complex products into clear help centres, user guides, API docs, in-app copy, and video tutorials, so customers find answers without opening a ticket.</p>
-        <div class="hero-buttons">
-          <a href="#work" class="button button-primary">See my work</a>
-          <a href="#contact" class="button button-secondary">Get in touch</a>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Freelance technical writer · Toronto</p>
+          <h1>The documentation your users <span class="hl">need</span>, right when they need it.</h1>
+          <p class="lede">I help SaaS teams turn complex products into clear help centres, user guides, API docs, UX copy, and video tutorials, so customers find answers without opening a ticket.</p>
+          <div class="hero-buttons">
+            <a href="#work" class="button button-primary">See my work</a>
+            <a href="#contact" class="button button-secondary">Get in touch</a>
+          </div>
+        </div>
+
+        <!-- Decorative illustration of a help article -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card">
+            <div class="art-crumbs"><i></i><i></i><i class="short"></i></div>
+            <div class="art-title">Setting up automatic renewals</div>
+            <div class="art-line"></div><div class="art-line w70"></div>
+            <div class="art-step"><span>1</span><div><b>Go to <em>Settings</em> &gt; <em>Payments</em>.</b></div></div>
+            <div class="art-step"><span>2</span><div><b>Select <em>Automatic renewals</em>.</b></div></div>
+            <div class="art-step"><span>3</span><div><b>Choose <em>Optional</em> or <em>Required</em>.</b></div></div>
+            <div class="art-tip"><strong>Tip:</strong> Members can cancel automatic payments from their profile.</div>
+          </div>
+          <div class="art-float">
+            <div class="art-float-lbl">Was this article helpful?</div>
+            <div class="art-float-btns"><span class="yes">Yes</span><span>No</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -58,8 +78,8 @@
           <p class="stat-label">articles led for a payment processor launch and PCI DSS rollout</p>
         </div>
         <div class="stat">
-          <p class="stat-number">8+</p>
-          <p class="stat-label">years in SaaS, including 5+ writing technical documentation</p>
+          <p class="stat-number">5</p>
+          <p class="stat-label">years writing technical documentation for SaaS products</p>
         </div>
       </div>
     </section>
@@ -67,63 +87,87 @@
     <!-- ===== PORTFOLIO ===== -->
     <section id="work" class="section">
       <div class="container">
-        <h2>Selected work</h2>
-        <p class="section-intro">A range of formats, from task-based help articles and API references to hardware manuals.</p>
+        <p class="eyebrow">Selected work</p>
+        <h2>Case studies</h2>
+        <p class="section-intro">A closer look at how I approach a problem, from the first draft to the final copy.</p>
 
+        <div class="featured-grid">
+          <a class="feature" href="case-study-ux-copy.html">
+            <div class="feature-art art-ux" aria-hidden="true">
+              <div class="ux-panel">
+                <div class="ux-h">Branding</div>
+                <div class="ux-p">Set your organization’s visual identity for your website and communications.</div>
+                <div class="ux-row"><div class="ux-drop">Drag and drop your logo</div><div class="ux-drop sm">Favicon</div></div>
+                <div class="ux-sw"><i style="background:#1f4e79"></i><i style="background:#2d7d46"></i><i style="background:#ef9f27"></i></div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <div class="tags"><span class="tag tag-ux">UX writing</span></div>
+              <h3>Writing interface copy for membership settings</h3>
+              <p>A branding page that outgrew its title, and a dense settings screen that needed structure, clear labels, and helper text that changes with each choice.</p>
+              <span class="card-link">Read the case study</span>
+            </div>
+          </a>
+          <a class="feature" href="case-study-help-article.html">
+            <div class="feature-art art-help" aria-hidden="true">
+              <div class="ba-mini">
+                <div class="ba-col before"><span>Before</span><i></i><i></i><i class="m"></i><i></i><i></i><i class="m"></i><i></i></div>
+                <div class="ba-col after"><span>After</span><b>1</b><i></i><b>2</b><i></i><b>3</b><i class="tipbar"></i></div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <div class="tags"><span class="tag tag-help">Help content</span></div>
+              <h3>Rewriting a help article that tried to do too much</h3>
+              <p>How I restructured an article about overdue membership settings so administrators can find their task, follow the steps, and compare their options.</p>
+              <span class="card-link">Read the case study</span>
+            </div>
+          </a>
+        </div>
+
+        <h2 class="more-title">More samples</h2>
         <div class="card-grid">
 
           <article class="card">
-            <p class="card-type">Online help</p>
-            <h3>Managing overdue actions and notices</h3>
-            <p>A task-based help article for membership management software. It walks administrators through grace period reminders, automated overdue actions, and overdue notices, with numbered steps they can follow on screen.</p>
-            <div class="card-links">
-              <a class="card-link" href="case-study-help-article.html">Read the case study</a>
-              <a class="card-link card-link-quiet" href="overdue-actions-and-notices.pdf" target="_blank" rel="noopener">View article (PDF)</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <p class="card-type">API reference · Sample</p>
+            <div class="tags"><span class="tag tag-tech">API docs</span></div>
             <h3>MemberHub API reference</h3>
-            <p>A REST API reference for a fictional membership platform, covering authentication, errors, pagination, rate limits, and endpoints for members, overdue settings, and invoices, with cURL and JSON examples.</p>
+            <p>A REST API reference for a fictional membership platform, covering authentication, errors, pagination, rate limits, and endpoints for members, overdue settings, and invoices.</p>
             <a class="card-link" href="api-reference.html">View the API reference</a>
           </article>
 
           <article class="card">
-            <p class="card-type">Technical manual · Course project</p>
-            <h3>Auto lube system for Caterpillar wheel loaders</h3>
-            <p>An 18-page technical manual for an automatic lubrication system on Caterpillar 966G and 972G loaders, covering system operation, components, timer settings, injector points, schematics, and troubleshooting.</p>
-            <a class="card-link" href="lsc-auto-lube-technical-manual.pdf" target="_blank" rel="noopener">View sample (PDF)</a>
-          </article>
-
-          <article class="card">
-            <p class="card-type">Style guide</p>
+            <div class="tags"><span class="tag tag-help">Style guide</span></div>
             <h3>Writing for help centres</h3>
-            <p>An 18-page content standards guide for a documentation team, covering article types, voice and tone, plain and inclusive language, SEO, formatting, and ready-to-paste HTML for Zendesk and Salesforce Knowledge.</p>
+            <p>An 18-page content standards guide covering article types, voice and tone, plain and inclusive language, SEO, formatting, and ready-to-paste HTML for Zendesk and Salesforce Knowledge.</p>
             <a class="card-link" href="writing-for-help-centers.pdf" target="_blank" rel="noopener">View sample (PDF)</a>
           </article>
 
           <article class="card">
-            <p class="card-type">Project proposal · Sample</p>
+            <div class="tags"><span class="tag tag-tech">Technical manual</span><span class="tag tag-plain">Course project</span></div>
+            <h3>Auto lube system for Caterpillar wheel loaders</h3>
+            <p>An 18-page manual for an automatic lubrication system, covering system operation, components, timer settings, injector points, schematics, and troubleshooting.</p>
+            <a class="card-link" href="lsc-auto-lube-technical-manual.pdf" target="_blank" rel="noopener">View sample (PDF)</a>
+          </article>
+
+          <article class="card">
+            <div class="tags"><span class="tag tag-long">Proposal</span><span class="tag tag-plain">Sample</span></div>
             <h3>Redesigning overdue settings</h3>
-            <p>A sample product proposal for a new settings tab in membership software. It identifies UX pain points, proposes solutions, sets measurable retention and support-cost goals, and outlines a four-phase rollout.</p>
+            <p>A product proposal for a new settings tab. It identifies UX pain points, proposes solutions, sets measurable retention and support-cost goals, and outlines a four-phase rollout.</p>
             <a class="card-link" href="overdue-settings-proposal.pdf" target="_blank" rel="noopener">View sample (PDF)</a>
           </article>
 
           <article class="card">
-            <p class="card-type">Article · SFU coursework</p>
+            <div class="tags"><span class="tag tag-long">Article</span><span class="tag tag-plain">SFU coursework</span></div>
             <h3>Plain language and your online help centre</h3>
             <p>A guide for technical writers on applying plain language to help documentation, including active voice, present tense, the inverted pyramid, and white space.</p>
             <a class="card-link" href="plain-language-online-help.pdf" target="_blank" rel="noopener">View sample (PDF)</a>
           </article>
 
           <article class="card">
-            <p class="card-type">Booklet</p>
+            <div class="tags"><span class="tag tag-long">Booklet</span></div>
             <h3>Salt Spring Island Film Festival guide</h3>
             <p>An 8-page festival guide with a welcome from the director, screening information, and a designed print layout.</p>
             <a class="card-link" href="https://drive.google.com/file/d/1qo647AWI5c4Ywol949P2zL5VJbqI9W4N/view" target="_blank" rel="noopener">View sample (PDF)</a>
           </article>
-
 
         </div>
       </div>
@@ -132,6 +176,7 @@
     <!-- ===== SERVICES ===== -->
     <section id="services" class="section section-tinted">
       <div class="container">
+        <p class="eyebrow">Services</p>
         <h2>How I can help</h2>
         <div class="services-grid">
           <div class="service">
@@ -143,8 +188,8 @@
             <p>Feature release notes, user guides, getting-started docs, and API references that keep pace with your release cycle.</p>
           </div>
           <div class="service">
-            <h3>In-app and UX writing</h3>
-            <p>Microcopy, navigation labels, and in-app guides in tools like Pendo and Gainsight PX.</p>
+            <h3>UX writing and in-app guides</h3>
+            <p>Interface copy, helper text, error messages, and in-app guides in tools like Pendo and Gainsight PX.</p>
           </div>
           <div class="service">
             <h3>Video tutorials</h3>
@@ -159,6 +204,14 @@
             <p>Writing standards and templates that keep a growing docs team consistent.</p>
           </div>
         </div>
+
+        <h2 class="more-title">How I work</h2>
+        <ol class="process">
+          <li><h3>Discover</h3><p>I learn the product, the audience, and where people get stuck, using your tickets, analytics, and subject matter experts.</p></li>
+          <li><h3>Plan</h3><p>I outline the structure and agree on scope, format, and review steps with you before I write.</p></li>
+          <li><h3>Write and review</h3><p>I draft, test the steps in the product, and revise with your team’s feedback.</p></li>
+          <li><h3>Deliver and maintain</h3><p>I publish in your tools and can keep content current as the product changes.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -166,8 +219,9 @@
     <section id="about" class="section">
       <div class="container about">
         <div>
+          <p class="eyebrow">About</p>
           <h2>About me</h2>
-          <p>I'm a Staff Technical Writer based in Toronto with more than 8 years in SaaS. I started in technical support, which taught me exactly where customers get stuck. Since then I've led documentation for monthly feature releases, payment processor launches, and security compliance rollouts, working closely with development, product, design, and support teams.</p>
+          <p>I'm a Staff Technical Writer based in Toronto. I started in technical support, which taught me exactly where customers get stuck. Since then I've led documentation for monthly feature releases, payment processor launches, and security compliance rollouts, working closely with development, product, design, and support teams.</p>
           <p>I'm currently completing the Technical Communication Certificate at Simon Fraser University.</p>
           <p style="margin-top:24px"><a href="Zane-Pimiskern-Resume.pdf" class="button button-secondary" target="_blank" rel="noopener">Download my resume (PDF)</a></p>
         </div>

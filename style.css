@@ -226,3 +226,10 @@ a { color: var(--blue); }
 .hero { padding: 96px 0 72px; }
 .section { padding: 76px 0; }
 @media (max-width: 760px) { .services-list { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Jump links ---------- */
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 36px; font-size: 0.9rem; }
+.jump span { color: var(--muted); font-weight: 600; margin-right: 4px; }
+.jump a { text-decoration: none; color: var(--navy); background: var(--amber-soft); border: 1px solid #f3d7a6; border-radius: 20px; padding: 4px 14px; font-weight: 600; }
+.jump a:hover { background: #fac775; }
+.card:target { border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }

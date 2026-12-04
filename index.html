@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -71,7 +71,15 @@
     <!-- ===== PORTFOLIO ===== -->
     <section id="work" class="section">
       <div class="container">
-        <h2>Case studies</h2>
+        <nav class="jump" aria-label="Jump to">
+          <span>Jump to:</span>
+          <a href="#case-studies">Case studies</a>
+          <a href="#api">API docs</a>
+          <a href="#style-guide">Style guide</a>
+          <a href="#manual">Technical manual</a>
+          <a href="#samples">All samples</a>
+        </nav>
+        <h2 id="case-studies">Case studies</h2>
 
         <div class="featured-grid">
           <a class="feature" href="case-study-ux-copy.html">
@@ -106,24 +114,24 @@
           </a>
         </div>
 
-        <h2 class="more-title">More samples</h2>
+        <h2 class="more-title" id="samples">More samples</h2>
         <div class="card-grid">
 
-          <article class="card">
+          <article class="card" id="api">
             <div class="tags"><span class="tag tag-tech">API docs</span></div>
             <h3>MemberHub API reference</h3>
             <p>REST API reference with cURL and JSON examples.</p>
             <a class="card-link" href="api-reference.html">View the API reference</a>
           </article>
 
-          <article class="card">
+          <article class="card" id="style-guide">
             <div class="tags"><span class="tag tag-help">Style guide</span></div>
             <h3>Writing for help centres</h3>
             <p>Content standards for a help centre team.</p>
             <a class="card-link" href="writing-for-help-centers.pdf" target="_blank" rel="noopener">View sample (PDF)</a>
           </article>
 
-          <article class="card">
+          <article class="card" id="manual">
             <div class="tags"><span class="tag tag-tech">Technical manual</span><span class="tag tag-plain">Course</span></div>
             <h3>Auto lube system for Caterpillar wheel loaders</h3>
             <p>Operation, schematics, and troubleshooting for heavy equipment.</p>
@@ -203,7 +211,7 @@
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="section contact">
       <div class="container">
-        <h2>Get in touch</h2>
+        <h2>Let's work together</h2>
         <p>Tell me about your project.</p>
         <a href="mailto:zanepimiskern@gmail.com" class="button button-light">zanepimiskern@gmail.com</a>
       </div>

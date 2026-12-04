@@ -219,3 +219,10 @@ a { color: var(--blue); }
   .section { padding: 64px 0; }
   .feature-art { height: 170px; }
 }
+
+/* ---------- Services list ---------- */
+.services-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 32px; margin-top: 24px; }
+.services-list li { font-family: "Merriweather", Georgia, serif; font-weight: 700; font-size: 1.05rem; padding: 14px 0; border-top: 3px solid var(--amber); }
+.hero { padding: 96px 0 72px; }
+.section { padding: 76px 0; }
+@media (max-width: 760px) { .services-list { grid-template-columns: 1fr 1fr; } }
